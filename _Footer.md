@@ -1,1 +1,1 @@
-[[헤더와 풋터 작성하기 | http://blackbe.lt/github-wiki-sidebar-table-contents-header-footer/]]
+*** 글을 추가하면 본인 성함을 기재해 주세요.
