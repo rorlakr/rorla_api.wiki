@@ -1,1 +1,1 @@
-_Footer.md
+[[헤더와 풋터 작성하기 | http://blackbe.lt/github-wiki-sidebar-table-contents-header-footer/]]
