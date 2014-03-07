@@ -1,4 +1,8 @@
+서버에 CentOS 6.5 설치하기
+====
+
 : CentOS 6.5 x86_64 서버 최소판 설치
+
 
 - 현재 가장 최신 버전은 [6.5](http://mirror.premi.st/centos/6.5/isos/x86_64/)
 - DVD 한장으로 구울 수 있는 배포판으로 [CentOS-6.5-x86_64-LiveDVD.iso](http://mirror.premi.st/centos/6.5/isos/x86_64/CentOS-6.5-x86_64-LiveDVD.iso) 가 있고, 
@@ -64,7 +68,7 @@ Deployer 유저 등록
   ```
 
 * sshd를 재시작한다. 
-  
+
   ```
   # service sshd restart
   ```
@@ -75,6 +79,7 @@ Firewall 설정
 ---
 
 : 방화벽에서 80포트를 열어둔다.
+
 ```
 # vi /etc/sysconfig/iptables
 
@@ -108,18 +113,8 @@ Nginx 서버
  : CentOS, RHEL, Scientific Linux가 릴리스 버전($releasever) 변수에 따라 원하는 값으로 대체한다. OS 버전에 따라 5.x는 "5", 6.x 는 "6"을 사용하면 된다. $basesearch 에는 "x86_64" 값을 지정한다.
 
 
-* 최소판에는 `wget`도 없으므로 아래와 같이 설치한다. 
-
   ```
-  # yum install -y wget
-  ```
-
-* epel repos 추가 (설치된 CentOS에 epos 저장소가 없다면 다름과 같이 실행한다.)
-
-  ```
-  # cd /opt/wget http://mirrors.nl.eu.kernel.org/fedora-epel/6/i386/epel-release-6-7.noarch.rpmrpm -Uvh epel-release-6-7.noarch.rpmrm epel-release-6-7.noarch.rpm -f
   # yum install -y nginx
-
   # chkconfig --levels 235 nginx on
   # mkdir -p /etc/nginx/sites-enabled
   # vi /etc/nginx/nginx.conf
@@ -144,7 +139,7 @@ MySQL (5.5.36) 서버 ([ref.](http://www.webtatic.com/packages/mysql55/))
 - MySQL 서버를 설치하기 전에 mysql 관련된 것을 모두 제거한다. 
 
  ```
- # yum remove mysql mysql-*
+ # yum remove mysql mysql-* -y
  # cd /etc/yum.repos.d
  # wget http://rpms.famillecollet.com/enterprise/remi.repo
  # yum --enablerepo=remi install -y mysql mysql-server mysql-devel 
@@ -156,12 +151,13 @@ MySQL (5.5.36) 서버 ([ref.](http://www.webtatic.com/packages/mysql55/))
 
 * /etc/my.cnf 파일에 아래 줄을 추가해 준다. 
 
- ```
-[mysqld]
-character-set-server = utf8
-```
+  ```
+  [mysqld]
+  character-set-server = utf8
+  ```
 
 * 권한을 승인한다.
+  
   ```
   # mysql -u root -p
   
@@ -178,11 +174,11 @@ NodeJs 설치
 
 ```
 # cd /usr/src
-# wget http://nodejs.org/dist/v0.10.4/node-v0.10.4.tar.gz
-# tar zxf node-v0.10.4.tar.gz
-# cd node-v0.10.4
+# wget http://nodejs.org/dist/v0.10.26/node-v0.10.26.tar.gz
+# tar zxf node-v0.10.26.tar.gz
+# cd node-v0.10.26
 # ./configure
-# make   (6-7분 소요됨)
+# make   (6-7분 소요됨)  pc 사양이 좋으면 3분안에 끝나기도 함 ㅎㅎㅎ.
 # make install
 
 ```
@@ -218,13 +214,13 @@ ImageMagick 설치 (시간 많이 걸리네~)
 
 * 그리고, root 계정으로 접속해서
 
- ```
-# ln -s /usr/local/include/ImageMagick/wand /usr/local/include/wand
-# ln -s /usr/local/include/ImageMagick/magick /usr/local/include/magick
-# ldconfig /usr/local/lib
-# su deployer
-# cd ~
-```
+  ```
+  # ln -s /usr/local/include/ImageMagick/wand /usr/local/include/wand
+  # ln -s /usr/local/include/ImageMagick/magick /usr/local/include/magick
+  # ldconfig /usr/local/lib
+  # su deployer
+  # cd ~
+  ```
 
 <hr>
 배포
@@ -234,9 +230,9 @@ ImageMagick 설치 (시간 많이 걸리네~)
 
 * 프로젝트의 Gemfile 파일에 아래의 젬을 추가하고 bundle install 한다. 
 
- ``` 
- gem 'capistrano-rbenv'
- ```
+  ``` 
+  gem 'capistrano-rbenv'
+  ```
  
 * `capistrano`와 `capistrano-rbenv` 젬을  레일스 프로젝트의 `gemfile`에 추가하여, `bundle install` 하면, `capistrano`로 배포시, 특히, `cap deploy:setup` 명령을 실행하면, 자동으로 `rbenv`와 `ruby-build`가 설치되고, 디폴트로 `1.9.3-p194` 버전 루비가 설치된다. `config/deploy.rb` 파일에 `set :rbenv_ruby_version, "1.9.3-p286"` 와 같이 추가해 주면, 원하는 루비 버전을 설치할 수도 있다. [ref.](https://github.com/yyuu/capistrano-rbenv)
 
@@ -254,9 +250,9 @@ Postfix 설치
 : 서버에서 이메일을 보내고 싶은 경우 설치한다.
 * [Gmail을 이용해서 postfix 설정하기](http://freelinuxtutorials.com/quick-tips-and-tricks/configure-postfix-to-use-gmail-in-rhelcentos/)
 
-```
-# yum install -y postfix
-```
+  ```
+  # yum install -y postfix
+  ```
 
 
 <hr>
@@ -272,6 +268,7 @@ Git 업그레이드하기
 
 
 아래와 같이 rpmforge.repo 파일을 열어서 [rpmforge-extras] 부분의 enabled=0 to 1로 변경한다.
+
 ```
 # vim /etc/yum.repos.d/rpmforge.repo
 ```
@@ -287,16 +284,16 @@ Git 별도설치
 * 가장 최신버전 1.9.0 (3월 7일, 2014년 현재)
 ( [버전별 git 다운로드 리스트 보기](http://code.google.com/p/git-core/downloads/list) )
 
-```
-# yum install gettext-devel expat-devel curl-devel zlib-devel openssl-devel
-# cd /usr/src
-# wget https://www.kernel.org/pub/software/scm/git/git-1.8.4.tar.gz
-# tar xzvf git-1.8.4.tar.gz
-# cd git-1.8.4
-# make prefix=/opt/git all
-# make prefix=/opt/git install
-# export PATH=”/opt/git/bin:$PATH”
-```
+  ```
+  # yum install gettext-devel expat-devel curl-devel zlib-devel openssl-devel
+  # cd /usr/src
+  # wget https://www.kernel.org/pub/software/scm/git/git-1.8.4.tar.gz
+  # tar xzvf git-1.8.4.tar.gz
+  # cd git-1.8.4
+  # make prefix=/opt/git all
+  # make prefix=/opt/git install
+  # export PATH=”/opt/git/bin:$PATH”
+  ```
 
 
  
@@ -305,8 +302,12 @@ Git 별도설치
 ----
 - http://www.centos.org [공식홈페이지]
 - http://isoredirect.centos.org/centos/6/isos/x86_64/ [다운로드]
+- http://faq.hostway.co.kr/story/4510 [CentOS 6.3 10분 안에 설치하기, 한글]
 - http://mcchae.egloos.com/10937303 [지훈현서의 CentOS 6.3 미니멀(서버) 설치하기, 한글]
 
 <hr>
-작성일 : 2014년 3월 7일 현재
+작성일 : 2014년 3월 7일 
+
+최종갱신일 : 2014년 3월 8일 오전 8:20 현재
+
 작성자 : 최효성, ROR Lab.
