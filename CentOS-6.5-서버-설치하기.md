@@ -1,8 +1,4 @@
-서버에 CentOS 6.5 설치하기
-====
-
 : CentOS 6.5 x86_64 서버 최소판 설치
-
 
 - 현재 가장 최신 버전은 [6.5](http://mirror.premi.st/centos/6.5/isos/x86_64/)
 - DVD 한장으로 구울 수 있는 배포판으로 [CentOS-6.5-x86_64-LiveDVD.iso](http://mirror.premi.st/centos/6.5/isos/x86_64/CentOS-6.5-x86_64-LiveDVD.iso) 가 있고, 
