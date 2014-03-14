@@ -142,10 +142,12 @@ end
 
 <h3>스트리밍 IO</h3>
 
-* a progress formatter
-* a pretty formatter
-* a HTML formatter
-* other formatters that reported to IRC room, or to email
+이와 같은 IO 스트리밍 모델은 명령 실행 결과를 의미하며, 명령 자체와 모든 다른 임의의 결과물은 IO 모양을 한 인터페이스를 가지는 클래스에 객체로서 보내진다. 이 클래스는 이러한 것들을 가지고 해야할 일을 알고 있다. 
+
+* a progress formatter : 각 명령이 호출될 때 점으로 표시한다. 
+* a pretty formatter : 전체 명령, 표준 출력과 표준 에러로 표시는 결과, 최종 반환 상태를 표시한다. 
+* a HTML formatter 
+* other formatters : IRC room이나 email로 표시한다.
 
 <h3>호스트 정의 접근</h3>
 
