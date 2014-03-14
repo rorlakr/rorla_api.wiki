@@ -80,7 +80,7 @@ staging과 production
 
 다른 방법으로는 STAGES 라는 환경 변수를 이용해서 설치시에 명령에 추가하면 된다. stage 이름은 콤마로 구분한다.
 
-```
+``` sh
 $ cap install STAGES=staging,production,ci,qa
 ```
 
@@ -88,7 +88,7 @@ $ cap install STAGES=staging,production,ci,qa
 
 이전 버전에도 parallel 옵션이 있었다. 그래서 서버 그룹별로 다른 task를 수행할 수 있도로 했다. 
 
-```
+``` ruby
 # Capistrano 2.0.x
 task :restart do
   parallel do |session|
@@ -100,7 +100,7 @@ end
 ```
 뭔가 깔끔하지 못한 느낌이 있었지만, 버전 3에서는 동일한 내용을 아래와 같이 작성할 수 있다. 
 
-```
+``` ruby
 # Capistrano 3.0.x
 task :restart do
   on :all, in: :parallel do |host|
@@ -118,7 +118,7 @@ end
 
 parallelism에 대한 다른 예
 
-```
+``` ruby
 # Capistrano 3.0.x
 on :all, in: :groups, max: 3, wait: 5 do
   # Take all servers, in groups of three which execute in parallel
@@ -162,7 +162,7 @@ last-deploy 로그에는 배포 중에 Capistrano가 해당 서버에 대해서 
 
 이러한 `cleanup` 루틴은 이제 아래와 같이 더 훌륭하게 구현될 수 있다. (이것은 새로운 젬에서 실제로 구현한 내용이다)
 
-```
+``` ruby
 # Capistrano 3.0.x
 desc "Cleanup all old releases (keeps #{fetch(:releases_to_keep_on_cleanup)}
 old releases"
@@ -191,7 +191,7 @@ end
 
 사용 예는 아래와 같다. 
 
-```
+``` ruby
 h = SSHKit::Host.new 'example.com'
 h.properties.roles ||= %i{wep app}
 ```
@@ -200,7 +200,7 @@ h.properties.roles ||= %i{wep app}
 
 Capistrano 2에서는 아래와 같은 명령을 찾아보기가 힘들지 않았다. 
 
-```
+``` ruby
 # Capistrano 2.0.x
 task :precompile, :roles => lambda { assets_role }, :except => { :no_release => true } do
   run <<-CMD.compact
@@ -212,7 +212,7 @@ end
 
 동일한 task를 Capistrano 3에서는 아래와 같이 작성할 수 있다.
 
-```
+``` ruby
 # Capistrano 3.0.x
 task :precompile do
   on :sprockets_asset_host, reject: lambda { |h| h.properties.no_release } do
@@ -246,7 +246,7 @@ SSHKit는 Net::SSH 보다는 높은 레벨이지만, 여전히 낮은 레벨의 
 
 SSHKit는 원격 머신에 단순히 연결해서 어떤 임의의 명령을 실행할 필요가 있을 때 이상적이다. 예를 들면, 
 
-```
+``` ruby
 # Rakefile (even without Capistrano loaded)
 require 'SSHKit'
 desc "Check the uptime of example.com"
@@ -263,14 +263,14 @@ SSHKit로 할 수 있는 것이 매우 많은데, 풍부한 [예제 목록](http
 
 아래와 같이 실행할 때
 
-```
+``` ruby
 # Capistrano 2.0.x
 execute "git clone ........ ......."
 ```    
 
 이 명령은 원격 서버로 변경없이 그대로 넘어 간다. 여기에는 사용자, 디렉토리, 환경변수와 같은 옵션들을 포함할 수 있다. 이것은 디자인 상의 문제이다. 이 기능은 필요할 때 [heredocs](https://en.wikipedia.org/wiki/Here_document) 형태로 명령을 작성할 수 있도록 고안되었다. 
 
-```
+``` ruby
 # Capistrano 3.0.x
 execute <<-EOBLOCK
   # All of this block is interpreted as Bash script
@@ -285,14 +285,14 @@ EOBLOCK
 
 Capistrano 3 에서 명령을 작성하는 방법은 별개의 메소드(복수개의 인수를 가지는, variadaric)를 이용해서 명령을 지정하는 것이다. 
 
-```
+``` ruby
 # Capistrano 3.0.x
 execute :git, :clone, "........", "......."
 ```
 
 또는 더 큰 예에서는, 
 
-```
+``` ruby
 # Capistrano 3.0.x
 file = '/tmp/somefile'
 unless test("-e #{file}")
@@ -304,14 +304,14 @@ end
 
 `rake`와 `rails` 명령은 자주 `bundle exec`를 앞에 붙여 주는 것이 좋은데 이 경우에는 아래와 같이 매핑할 수 있다.
 
-```
+``` ruby
 SSHKit.config.command_map[:rake]  = "bundle exec rake"
 SSHKit.config.command_map[:rails] = "bundle exec rails"
 ```
 
 아래와 같이 매핑하는 곳에 `lambda`나 `Proc` 객체를 적용할 수도 있다.
 
-```
+``` ruby
 SSHKit.config.command_map = Hash.new do |hash, key|
   if %i{rails rake bundle clockwork heroku}.include?(key.to_sym)
     hash[key] = "/usr/bin/env bundle exec #{key}"
@@ -325,7 +325,7 @@ end
 
 또한 예를 들어 `rbenv`  랩퍼(wrapper)와 같은 `shim` 실행명령들이 사용하는 환경들이 약간 남용될 수 있다. 
 
-```
+``` ruby
 SSHKit.config.command_map = Hash.new do |hash, key|
   if %i{rails rake bundle clockwork heroku}.include?(key.to_sym)
     hash[key] = "/usr/bin/env myproject_bundle exec myproject_#{key}"
@@ -350,7 +350,7 @@ Capistrano 3는 또한 백엔드 실행을 교체할 수 있도록 지원한다.
 
 Capistrano는 `on()` 블록 내에서 `debug()`, `info()`, `warn()`, `error()`, `fatal()` 메소드를 사용할 수 있다. 이 메소드를 이용하면 기존의 로깅 인프라와 스트리밍 IO 포맷터를 이용해서 로그를 남길 수 있다. 
 
-```
+``` ruby
 # Capistrano 3.0.x
 on hosts do |host|
   f = '/some/file'
