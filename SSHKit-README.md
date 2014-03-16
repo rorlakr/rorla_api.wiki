@@ -1,3 +1,5 @@
+[영문 원본 보기](https://github.com/capistrano/sshkit)
+
 ![SSHKit 이미지](https://raw.github.com/leehambley/sshkit/master/assets/images/logo.png)
 
 **SSHKit**는 하나 또는 그 이상의 서버에서 구조화된 방식으로 명령을 실해아기 위한 툴킷이다. 
