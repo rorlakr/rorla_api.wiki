@@ -11,6 +11,8 @@
 
 업데이트 : 2014년 4월 23일 
 
+[Readme](https://github.com/RORLabNew/rorla_api/blob/master/README.md)
+
 ## Project Collaboration
 * [[바로가기 | Project 개발 현황]]
 * 본 프로젝트 개발에 기여하고 싶은 분은 개발현황 테이블에 등록해 주시기 바랍니다. 
