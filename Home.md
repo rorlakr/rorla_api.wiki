@@ -1,5 +1,7 @@
 ### Welcome to the rorla_api wiki! 
 
+: rorla_api 오픈소스 프로젝트는 [rorlab.org 웹사이트](http://rorlab.org)의 renewal project를 Rails API를 이용한 TDD 기반의 온라인 협업을 통해서 개발하는 것으로 누구나 참여할 수 있습니다. 
+
 [![ScreenShot](http://i1.ytimg.com/vi/S9UaoxztBTA/1.jpg?time=1394154530273)](http://youtu.be/S9UaoxztBTA)
 
 - [페이스북 그룹(ROR Lab Renewal)](https://www.facebook.com/groups/rorlabrenewal/) : 페이스북은 간단한 공지사항 정도로 활용하도록 하겠습니다. 
