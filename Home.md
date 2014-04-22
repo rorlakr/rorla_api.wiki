@@ -26,7 +26,8 @@
 * [[개발에 도움이 되는 자료 모음]]
 * [[구글의 검색 엔진 최적화(SEO) 기본가이드]]
 
-## [프로그램 실습 모임](https://github.com/RORLabNew/rorla_api/wiki/프로그래밍-실습-모임)
+## 오프라인 모임
+* [프로그램 실습 모임](https://github.com/RORLabNew/rorla_api/wiki/프로그래밍-실습-모임)
 * 주최자 : [김성준](https://www.facebook.com/seongjun.p.kim)
 
 ## Meeting History
