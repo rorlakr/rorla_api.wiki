@@ -3,7 +3,7 @@
 [![ScreenShot](http://i1.ytimg.com/vi/S9UaoxztBTA/1.jpg?time=1394154530273)](http://youtu.be/S9UaoxztBTA)
 
 - [페이스북 그룹(ROR Lab Renewal)](https://www.facebook.com/groups/rorlabrenewal/) : 페이스북은 간단한 공지사항 정도로 활용하도록 하겠습니다. 
-- Online Chatting Tools : rorlab.slack.com (가입을 원하시는 분은 이름과 이메일, 그리고 자신에 대한 간단히 소개를 admin@rorlab.org로 보내주시기 바랍니다.)
+- Online Chatting Tools : [rorlab.slack.com](http://rorlab.slack.com) (가입을 원하시는 분은 이름과 이메일, 그리고 자신에 대한 간단히 소개를 admin@rorlab.org로 보내주시기 바랍니다.)
 - 이슈관리는 gihub를 적극적으로 이용하며 이슈관리의 시각적인 편의성을 위해서 [waffle.io](https://waffle.io/RORLabNew/rorla_api)(오픈소스는 무료)를 병행해서 사용하겠습니다. 
 - 프로그램 실습 모임 : 격주로 진행되며 [페이스북 그룹(ROR Lab Renewal)](https://www.facebook.com/groups/rorlabrenewal/)에 이벤트로 공지가 올라 갑니다. 
 
