@@ -1,1 +1,1 @@
-- ROR Lab. Renewal Open Source Project -
+>> ROR Lab. Renewal Open Source Project <<
