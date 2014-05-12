@@ -1,3 +1,5 @@
+Gitbook: http://rorlabgitbook.github.io/rorlabnew_guide
+
 ### Welcome to the rorla_api wiki! 
 
 : rorla_api 오픈소스 프로젝트는 [rorlab.org 웹사이트](http://rorlab.org)의 renewal project를 Rails API를 이용한 TDD 기반의 온라인 협업을 통해서 개발하는 것으로 누구나 참여할 수 있습니다. 
